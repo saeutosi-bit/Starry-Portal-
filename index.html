@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="violet" data-effects="full">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10081e">
+    <meta name="description" content="Enter an access code to open the rift at StarryHorizonsLeaks.">
+    <title>StarryHorizonsLeaks</title>
+    <link rel="icon" type="image/png" href="hourglass.png">
+    <link rel="preload" href="pixelify-sans.ttf" as="font" type="font/ttf" crossorigin>
+    <script src="settings.js"></script>
+    <link rel="stylesheet" href="portal.css">
+    <script src="portal.js" defer></script>
+    <script src="rift.js" defer></script>
+  </head>
+  <body>
+    <main class="station">
+      <header class="masthead">
+        <div class="identity">
+          <span class="emblem"><img src="hourglass.png" width="36" height="36" alt=""></span>
+          <h1>StarryHorizons<span>Leaks</span></h1>
+        </div>
+        <button class="settings-button" id="open-settings" type="button" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings-dialog">
+          <span class="settings-gear" aria-hidden="true"></span>
+          <span class="settings-label">Settings</span>
+        </button>
+      </header>
+
+      <section class="scene" aria-label="Rift">
+        <div id="canvas-stage" class="cosmos" aria-hidden="true">
+          <canvas id="rift-canvas"></canvas>
+        </div>
+
+        <div class="portal-content">
+          <p class="portal-message" id="portal-message" hidden><span>Happy</span> <span>Cristmas</span></p>
+        </div>
+        <video class="portal-video" id="portal-video" aria-label="Shard of Epicentre" preload="none" playsinline muted disablepictureinpicture disableremoteplayback hidden></video>
+      </section>
+
+      <form class="terminal" id="code-form" aria-label="Portal terminal">
+        <label class="visually-hidden" for="portal-code">Access code</label>
+        <div class="code-controls">
+          <input id="portal-code" type="text" placeholder="Enter a code" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="code-feedback" enterkeyhint="go">
+          <button type="submit">Activate</button>
+        </div>
+        <p class="code-feedback" id="code-feedback" role="status"></p>
+      </form>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <header class="settings-heading">
+        <h2 id="settings-title">Settings</h2>
+        <button class="close-settings" id="close-settings" type="button" aria-label="Close settings">×</button>
+      </header>
+
+      <fieldset class="settings-group">
+        <legend>Theme</legend>
+        <div class="theme-options">
+          <label class="theme-option theme-option--violet">
+            <input class="visually-hidden" name="theme" type="radio" value="violet" checked>
+            <span class="theme-card"><span class="theme-swatch" aria-hidden="true"></span>Violet</span>
+          </label>
+          <label class="theme-option theme-option--gold">
+            <input class="visually-hidden" name="theme" type="radio" value="gold">
+            <span class="theme-card"><span class="theme-swatch" aria-hidden="true"></span>Gold</span>
+          </label>
+          <label class="theme-option theme-option--frost">
+            <input class="visually-hidden" name="theme" type="radio" value="frost">
+            <span class="theme-card"><span class="theme-swatch" aria-hidden="true"></span>Frost</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="settings-group effects-group" aria-describedby="effects-help">
+        <legend>Effects</legend>
+        <div class="effects-options">
+          <label>
+            <input class="visually-hidden" name="effects" type="radio" value="full" checked>
+            <span class="effects-option">Full</span>
+          </label>
+          <label>
+            <input class="visually-hidden" name="effects" type="radio" value="reduced">
+            <span class="effects-option">Reduced</span>
+          </label>
+        </div>
+        <p id="effects-help">Reduced turns off flashes and ambient motion.</p>
+      </fieldset>
+    </dialog>
+  </body>
+</html>
